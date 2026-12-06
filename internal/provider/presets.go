@@ -512,7 +512,8 @@ var presets = []PresetDef{
 	// messages: on the Qwen AI platform (platform.qianwenai.com) at
 	// token-plan.maas.qianwenaiapi.com, and on Alibaba Cloud Bailian
 	// (bailian.console.aliyun.com) at token-plan.cn-beijing.maas.aliyuncs.com
-	// (#1506). The models given are the plans' text models as their
+	// (#1506). Bailian also serves Responses there, which Codex asks for
+	// (#9203). The models given are the plans' text models as their
 	// overviews list them, for when the host gives no list. The two at
 	// aliyuncs.com read the plan's credits with the account's AccessKey
 	// (alibaba_usage.go); the Qwen AI platform's with a sign-in to the
@@ -529,9 +530,10 @@ var presets = []PresetDef{
 	// group can be classified by it
 	{ID: "bailian-token-plan", Name: "Bailian Token Plan", Short: "Bailian Plan", Icon: "bailian-color", Kind: KindVendor, Catalog: "alibaba-token-plan-cn, alibaba",
 		Chat: "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1", Anthropic: "https://token-plan.cn-beijing.maas.aliyuncs.com/apps/anthropic",
-		Decide:  "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-		Note:    "Alibaba Cloud Bailian · subscription",
-		Website: "https://help.aliyun.com/zh/model-studio/token-plan-overview", KeysURL: "https://bailian.console.aliyun.com/cn-beijing/subscription/token-plan/personal",
+		Responses: "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+		Decide:    "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+		Note:      "Alibaba Cloud Bailian · subscription",
+		Website:   "https://help.aliyun.com/zh/model-studio/token-plan-overview", KeysURL: "https://bailian.console.aliyun.com/cn-beijing/subscription/token-plan/personal",
 		Models:  alibabaPlanModels,
 		Drawers: alibabaPlanDrawers, Videos: alibabaPlanVideos, Speakers: alibabaPlanSpeakers, Transcribers: alibabaPlanTranscribers},
 	// Alibaba Cloud's international Token Plan, the same plan at the

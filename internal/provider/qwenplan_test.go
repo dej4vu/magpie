@@ -51,7 +51,7 @@ func TestBailianTokenPlan(t *testing.T) {
 		t.Fatal(err)
 	}
 	const root = "https://token-plan.cn-beijing.maas.aliyuncs.com"
-	if p.Chat != root+"/compatible-mode/v1" || p.Anthropic != root+"/apps/anthropic" || p.Responses != "" || p.Decide != root+"/compatible-mode/v1" || p.DecideOnly() {
+	if p.Chat != root+"/compatible-mode/v1" || p.Anthropic != root+"/apps/anthropic" || p.Responses != root+"/compatible-mode/v1" || p.Decide != root+"/compatible-mode/v1" || p.DecideOnly() {
 		t.Fatalf("endpoints: %+v", p)
 	}
 	if u, err := p.DecideModelURL(context.Background(), BailianDecision); err != nil || u != root+"/compatible-mode/v1/systemone" {
